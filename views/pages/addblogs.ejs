@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <style>
+        /* --- 1. Reset & Base Styles (Inherited) --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* --- 2. Main Layout Container --- */
+        .editor-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* --- 3. Header --- */
+        .editor-header {
+            padding: 40px 40px 20px 40px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .page-title {
+            font-size: 28px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        /* --- 4. Form Styling --- */
+        .editor-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input Standard Styles */
+        input[type="text"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e4e8;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #4a4a4a;
+            transition: all 0.3s ease;
+            background-color: #fcfcfc;
+        }
+
+        /* Focus States */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3498db;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 300px;
+            line-height: 1.8;
+        }
+
+        /* Placeholder Styling */
+        ::placeholder {
+            color: #bdc3c7;
+        }
+
+        /* --- 5. Footer / Actions --- */
+        .editor-footer {
+            padding: 20px 40px 40px 40px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px; /* Pill shape */
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            border: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #f0f2f5;
+            color: #7f8c8d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e1e4e8;
+            color: #333;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #7f8c8d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: #3498db;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 600px) {
+            .form-row { flex-direction: column; gap: 25px; }
+            .editor-body { padding: 25px; }
+            .editor-header { padding: 30px 25px; }
+            .editor-footer { padding: 20px 25px 30px 25px; flex-direction: column-reverse; gap: 20px; }
+            .btn-group { width: 100%; }
+            .btn { flex: 1; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 800px; margin: 0 auto 15px auto;">
+        <a href="/dashboard" class="back-link">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="editor-container">
+        
+        <div class="editor-header">
+            <h1 class="page-title">Create New Post</h1>
+        </div>
+
+        <div class="editor-body">
+            <form action="/addblog" method="post" >
+                <div class="form-group">
+                    <label for="post-title">Post Title</label>
+                    <input type="text" id="post-title" name="title" placeholder="e.g. The Future of CSS" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="author">Author</label>
+                    <input type="text" id="author" name="author" placeholder="e.g. John Doe" autocomplete="off">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="" disabled selected>Select a tag...</option>
+                                <option value="technology">Technology</option>
+                                <option value="design">Design</option>
+                                <option value="lifestyle">Lifestyle</option>
+                                <option value="coding">Coding</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="image-url">Cover Image URL</label>
+                            <input type="url" name="image" id="image-url" placeholder="https://unsplash.com/...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Content</label>
+                    <textarea id="content" name="content" placeholder="Write your masterpiece here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Post</button>
+            </form>
+        </div>
+
+        <div class="editor-footer">
+            <a href="/dashboard" class="back-link">Cancel</a>
+            
+            <div class="btn-group">
+                <!-- <button class="btn btn-secondary">Save Draft</button> -->
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

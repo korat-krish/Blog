@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Title</title>
+    <style>
+        /* --- 1. Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* --- 2. Main Layout Container --- */
+        .blog-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden; /* Keeps image corners rounded */
+        }
+
+        /* --- 3. Header & Meta Info --- */
+        .post-header {
+            padding: 40px 40px 20px 40px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #3498db;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .post-title {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .meta-divider {
+            margin: 0 10px;
+            color: #bdc3c7;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* --- 4. Featured Image --- */
+        .featured-image-container {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            overflow: hidden;
+        }
+
+        .featured-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image covers area without stretching */
+        }
+
+        /* --- 5. Content Body --- */
+        .post-content {
+            padding: 40px;
+            font-size: 18px; /* Larger font for reading */
+            color: #4a4a4a;
+            line-height: 1.8;
+        }
+
+        .post-content p {
+            margin-bottom: 24px;
+        }
+
+        .post-content h2 {
+            font-size: 26px;
+            color: #2c3e50;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        /* Blockquote Styling */
+        blockquote {
+            border-left: 5px solid #3498db;
+            margin: 30px 0;
+            padding: 10px 20px;
+            background-color: #f9f9f9;
+            font-style: italic;
+            color: #555;
+            font-size: 20px;
+        }
+
+        /* --- 6. Author/Footer Section --- */
+        .post-footer {
+            padding: 30px 40px;
+            border-top: 1px solid #e1e4e8;
+            background-color: #fbfbfb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .author-bio {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .bio-text h4 {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .bio-text p {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .post-title { font-size: 28px; }
+            .post-content { padding: 25px; font-size: 16px; }
+            .post-header { padding: 30px 25px; }
+            .featured-image-container { height: 250px; }
+            .post-footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="max-width: 800px; margin: 0 auto 15px auto;">
+        <a href="#" class="back-btn">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="blog-container">
+        
+        <div class="post-header">
+            <span class="category-badge"> <%= blog.category %> </span>
+            <h1 class="post-title"> <%= blog.title %></h1>
+            
+            <div class="post-meta">
+                <span class="author-name"><%= blog.author %></span>
+                <span class="meta-divider">•</span>
+                <!-- <span>Oct 24, 2025</span> -->
+                <span class="meta-divider">•</span>
+                <span>5 min read</span>
+            </div>
+        </div>
+
+        <div class="featured-image-container">
+            <img src="<%= blog.image %>" alt="Code on a laptop screen">
+        </div>
+
+        <div class="post-content">
+            <%= blog.content %>
+        </div>
+        <div class="post-footer">
+            <div class="author-bio">
+                <div class="avatar">A</div>
+                <div class="bio-text">
+                    <h4>Written by <%= blog.author %></h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
